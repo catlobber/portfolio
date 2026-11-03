@@ -39,12 +39,15 @@ if (contactForm && formStatus) {
     const errors = [];
 
     if (!name.value.trim()) errors.push("Please enter your name.");
-    if (!email.validity.valid) errors.push("Please enter a valid email address.");
+    if (!email.validity.valid)
+      errors.push("Please enter a valid email address.");
     if (!message.value.trim()) errors.push("Please add a message.");
 
     formStatus.textContent = errors.length
       ? errors.join(" ")
       : `Thanks, ${name.value.trim()}! Your message is ready to send.`;
-    formStatus.className = errors.length ? "form-status form-error" : "form-status";
+    formStatus.className = errors.length
+      ? "form-status form-error"
+      : "form-status";
   });
 }
